@@ -1,0 +1,57 @@
+/**
+ * ============================================
+ * AS SYSTEM v2.0 - MAIN STYLESHEET
+ * ============================================
+ * Modular CSS Architecture
+ * Version: 2.0
+ * Last Updated: February 11, 2026
+ * Author: Abdulkarem Abubakar Ajogal (Abzed)
+ * 
+ * ORDER MATTERS! Do not rearrange imports.
+ */
+
+/* ===== 1. DESIGN TOKENS (Must be first) ===== */
+@import url('variables.css');
+
+/* ===== 2. BASE STYLES ===== */
+@import url('base.css');
+
+/* ===== 3. COMPONENTS ===== */
+@import url('components.css');
+@import url('forms.css');
+@import url('navigation.css');
+@import url('tables.css');
+@import url('modals.css');
+
+/* ===== 4. UTILITIES ===== */
+@import url('animations.css');
+@import url('utilities.css');
+@import url('layouts.css');
+
+/* ===== 5. RESPONSIVE (Must be last) ===== */
+@import url('responsive.css');
+
+/**
+ * ============================================
+ * CUSTOM OVERRIDES
+ * ============================================
+ * Add project-specific overrides below
+ * Use sparingly - prefer updating source files
+ */
+
+/* Example: Bootstrap Override */
+.navbar {
+    box-shadow: var(--shadow-sm);
+}
+
+/* Example: Custom scrollbar for specific element */
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+}
+
+/* Import page-specific styles
+@import 'pages.css'; */

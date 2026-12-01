@@ -1,0 +1,549 @@
+/**
+ * ============================================
+ * AS SYSTEM v2.0 - FORMS
+ * ============================================
+ * Clean form components with validation states
+ * Perplexity-inspired minimalism
+ */
+
+/* ===== FORM GROUPS ===== */
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.form-label svg {
+    width: 16px;
+    height: 16px;
+    color: var(--text-secondary);
+}
+
+.form-label .required {
+    color: var(--danger);
+    margin-left: 2px;
+}
+
+/* ===== TEXT INPUTS ===== */
+.form-control {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-base);
+    transition: all var(--transition-fast);
+    appearance: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-tertiary);
+}
+
+.form-control:hover:not(:disabled):not(:focus) {
+    border-color: var(--border-hover);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-control:disabled {
+    background-color: var(--surface-secondary);
+    color: var(--text-tertiary);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== TEXTAREA ===== */
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+    line-height: var(--line-height-relaxed);
+}
+
+/* ===== SELECT DROPDOWNS ===== */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-md) center;
+    background-size: 14px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+select.form-control:disabled {
+    cursor: not-allowed;
+}
+
+/* Dark mode select dropdown icon */
+@media (prefers-color-scheme: dark) {
+    select.form-control {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D1D5DB' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    }
+}
+
+/* ===== INPUT SIZES ===== */
+.form-control-sm {
+    padding: 6px var(--space-sm);
+    font-size: var(--font-size-xs);
+}
+
+.form-control-lg {
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--font-size-base);
+}
+
+/* ===== VALIDATION STATES ===== */
+
+/* Valid State */
+.form-control.is-valid {
+    border-color: var(--success);
+}
+
+.form-control.is-valid:focus {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3px var(--success-light);
+}
+
+/* Invalid State */
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px var(--danger-light);
+}
+
+/* ===== HELP TEXT ===== */
+.form-text {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+/* Valid Feedback */
+.valid-feedback {
+    display: none;
+    margin-top: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--success);
+}
+
+.form-control.is-valid ~ .valid-feedback {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.valid-feedback svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Invalid Feedback */
+.invalid-feedback {
+    display: none;
+    margin-top: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--danger);
+}
+
+.form-control.is-invalid ~ .invalid-feedback {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.invalid-feedback svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* ===== CHECKBOX & RADIO ===== */
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    position: relative;
+}
+
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    appearance: none;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.form-check-input:hover:not(:disabled) {
+    border-color: var(--primary);
+}
+
+.form-check-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-check-input:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.form-check-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Radio Button */
+.form-check-input[type="radio"] {
+    border-radius: var(--radius-full);
+}
+
+.form-check-input[type="radio"]:checked::after {
+    width: 8px;
+    height: 8px;
+    background-image: none;
+    background-color: white;
+    border-radius: var(--radius-full);
+}
+
+.form-check-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    user-select: none;
+    line-height: var(--line-height-relaxed);
+}
+
+.form-check-input:disabled ~ .form-check-label {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== INPUT GROUPS (with icons/buttons) ===== */
+.input-group {
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+
+.input-group .form-control {
+    flex: 1;
+    border-radius: 0;
+}
+
+.input-group .form-control:first-child {
+    border-radius: var(--radius-base) 0 0 var(--radius-base);
+}
+
+.input-group .form-control:last-child {
+    border-radius: 0 var(--radius-base) var(--radius-base) 0;
+}
+
+.input-group .form-control:only-child {
+    border-radius: var(--radius-base);
+}
+
+.input-group-text {
+    display: flex;
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.input-group-text:first-child {
+    border-radius: var(--radius-base) 0 0 var(--radius-base);
+    border-right: none;
+}
+
+.input-group-text:last-child {
+    border-radius: 0 var(--radius-base) var(--radius-base) 0;
+    border-left: none;
+}
+
+.input-group-text svg {
+    width: 16px;
+    height: 16px;
+}
+
+.input-group .btn {
+    border-radius: 0;
+}
+
+.input-group .btn:first-child {
+    border-radius: var(--radius-base) 0 0 var(--radius-base);
+}
+
+.input-group .btn:last-child {
+    border-radius: 0 var(--radius-base) var(--radius-base) 0;
+}
+
+/* ===== FORM ROW (side-by-side inputs) ===== */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+/* ===== SWITCH TOGGLE ===== */
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.form-switch-input {
+    width: 44px;
+    height: 24px;
+    appearance: none;
+    background-color: var(--border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    position: relative;
+    transition: background-color var(--transition-base);
+    flex-shrink: 0;
+}
+
+.form-switch-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-switch-input::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: var(--radius-full);
+    transition: transform var(--transition-base);
+}
+
+.form-switch-input:checked {
+    background-color: var(--primary);
+}
+
+.form-switch-input:checked::after {
+    transform: translateX(20px);
+}
+
+.form-switch-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.form-switch-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ===== FILE INPUT ===== */
+.form-file {
+    position: relative;
+}
+
+.form-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.form-file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    background-color: var(--surface-tertiary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.form-file-label:hover {
+    border-color: var(--primary);
+    background-color: var(--hover-bg);
+}
+
+.form-file-label svg {
+    width: 16px;
+    height: 16px;
+}
+
+.form-file-input:focus ~ .form-file-label {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ===== SEARCH INPUT ===== */
+.form-search {
+    position: relative;
+}
+
+.form-search .form-control {
+    padding-left: 40px;
+}
+
+.form-search-icon {
+    position: absolute;
+    left: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--text-tertiary);
+    pointer-events: none;
+}
+
+/* ===== PASSWORD INPUT WITH TOGGLE ===== */
+.form-password {
+    position: relative;
+}
+
+.form-password .form-control {
+    padding-right: 40px;
+}
+
+.form-password-toggle {
+    position: absolute;
+    right: var(--space-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: var(--space-xs);
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.form-password-toggle:hover {
+    color: var(--text-primary);
+    background-color: var(--hover-bg);
+}
+
+.form-password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== INLINE FORMS ===== */
+.form-inline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.form-inline .form-group {
+    margin-bottom: 0;
+}
+
+.form-inline .form-control {
+    width: auto;
+}
+
+/* ===== FORM SECTIONS ===== */
+.form-section {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.form-section-description {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .form-inline .form-control {
+        width: 100%;
+    }
+}

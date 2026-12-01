@@ -1,0 +1,409 @@
+/**
+ * ============================================
+ * AS SYSTEM v2.0 - BASE STYLES
+ * ============================================
+ * Global resets, defaults, and foundational styles
+ * Perplexity-inspired minimalism with accessibility
+ */
+
+/* ===== UNIVERSAL RESET ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== ROOT ELEMENT ===== */
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    color: var(--text-primary);
+    background-color: var(--surface-secondary);
+    min-height: 100vh;
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-md) 0;
+}
+
+h1 {
+    font-size: var(--font-size-4xl);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: var(--font-size-3xl);
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: var(--font-size-2xl);
+}
+
+h4 {
+    font-size: var(--font-size-xl);
+}
+
+h5 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+h6 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ===== PARAGRAPHS & TEXT ===== */
+p {
+    margin: 0 0 var(--space-md) 0;
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+strong, b {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+em, i {
+    font-style: italic;
+}
+
+small {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+}
+
+/* ===== LINKS ===== */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    cursor: pointer;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+a:active {
+    color: var(--primary-active);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* ===== LISTS ===== */
+ul, ol {
+    margin: 0 0 var(--space-md) 0;
+    padding-left: var(--space-lg);
+}
+
+li {
+    margin-bottom: var(--space-xs);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xs);
+}
+
+/* Unstyled lists */
+.list-unstyled {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* ===== IMAGES ===== */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+}
+
+/* ===== CODE & PRE ===== */
+code {
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+    padding: 2px 6px;
+    background-color: var(--surface-tertiary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+pre {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    padding: var(--space-md);
+    background-color: var(--surface-tertiary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-base);
+    overflow-x: auto;
+    margin-bottom: var(--space-md);
+}
+
+pre code {
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+/* ===== HORIZONTAL RULE ===== */
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: var(--space-xl) 0;
+}
+
+/* ===== TABLES (Basic) ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-md);
+}
+
+th, td {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    background-color: var(--surface-secondary);
+}
+
+td {
+    color: var(--text-secondary);
+}
+
+/* ===== BLOCKQUOTE ===== */
+blockquote {
+    margin: 0 0 var(--space-md) 0;
+    padding: var(--space-md) var(--space-lg);
+    border-left: 3px solid var(--primary);
+    background-color: var(--surface-tertiary);
+    border-radius: 0 var(--radius-base) var(--radius-base) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+    background-color: var(--primary-light);
+    color: var(--text-primary);
+}
+
+::-moz-selection {
+    background-color: var(--primary-light);
+    color: var(--text-primary);
+}
+
+/* ===== SCROLLBAR (Webkit) ===== */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--surface-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-hover);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-tertiary);
+}
+
+/* ===== FOCUS VISIBLE (WCAG AAA) ===== */
+*:focus {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* Remove focus outline for mouse users, keep for keyboard */
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* =============================================
+   LAYOUT SYSTEM (NEW - FIXES YOUR GAPS!)
+   ============================================= */
+
+/* Main Content Wrapper - For Logged-In Users */
+.main-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* Main Content Inside Wrapper */
+.main-content {
+    width: 100%;
+    padding: var(--space-2xl) var(--space-xl);
+}
+
+/* Dashboard Container - For Dashboard Pages */
+.dashboard-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== CONTAINER SYSTEM ===== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+}
+
+.container-fluid {
+    width: 100%;
+    padding: 0 var(--space-xl);
+}
+
+.container-sm {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+}
+
+.container-md {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+main {
+    display: block;
+    min-height: calc(100vh - 80px);
+    padding: 0;
+}
+
+/* Main for non-logged-in users (landing/auth pages) */
+main.container {
+    padding: var(--space-2xl) var(--space-xl);
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+/* Screen Reader Only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip to main content link */
+.skip-to-main {
+    position: absolute;
+    top: -100px;
+    left: var(--space-md);
+    z-index: var(--z-tooltip);
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--primary);
+    color: white;
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-base);
+    box-shadow: var(--shadow-lg);
+    transition: top var(--transition-base);
+}
+
+.skip-to-main:focus {
+    top: var(--space-md);
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+/* Reduced Motion (Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+    .main-content {
+        padding: var(--space-xl) var(--space-md);
+    }
+    
+    .container,
+    .container-sm,
+    .container-md {
+        padding: 0 var(--space-md);
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    a {
+        text-decoration: underline;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}

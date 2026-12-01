@@ -1,0 +1,217 @@
+/**
+ * ============================================
+ * AS SYSTEM v2.0 - DESIGN TOKENS
+ * ============================================
+ * Based on AS-UI-v2.md (Perplexity-Inspired)
+ * TRUE PERPLEXITY AESTHETIC: Minimal colors, elegant contrast
+ * Last Updated: February 11, 2026
+ * Author: Abdulkarem Abubakar Ajogal (Abzed)
+ */
+
+:root {
+    /* ===== PRIMARY COLORS - Amber Radiance (Only on Interaction!) ===== */
+    --primary: #F59E0B;
+    --primary-hover: #D97706;
+    --primary-active: #B45309;
+    --primary-light: rgba(245, 158, 11, 0.08);
+    
+    /* ===== SURFACES (Light Mode - Perplexity Style) ===== */
+    --surface: #FFFFFF;
+    --surface-secondary: #FAFAFA;
+    --surface-tertiary: #F5F5F5;
+    --surface-elevated: #FFFFFF;
+    
+    /* ===== TEXT COLORS (Dark Teal - Perplexity Inspired) ===== */
+    --text-primary: #2D3748;      /* Main text - dark teal */
+    --text-secondary: #4A5568;    /* Secondary text - medium teal */
+    --text-tertiary: #718096;     /* Tertiary text - light teal */
+    --text-inverse: #FFFFFF;
+    
+    /* ===== BORDERS (Very Subtle) ===== */
+    --border: #E2E8F0;
+    --border-subtle: #F7FAFC;
+    --border-hover: #CBD5E0;
+    
+    /* ===== INTERACTIVE STATES (Minimal) ===== */
+    --hover-bg: #F7FAFC;
+    --active-bg: #EDF2F7;
+    --focus-ring: rgba(245, 158, 11, 0.3);
+    
+    /* ===== SEMANTIC STATUS COLORS (Muted) ===== */
+    --success: #10B981;
+    --success-light: rgba(16, 185, 129, 0.06);
+    --success-border: rgba(16, 185, 129, 0.2);
+    
+    --danger: #EF4444;
+    --danger-light: rgba(239, 68, 68, 0.06);
+    --danger-border: rgba(239, 68, 68, 0.2);
+    
+    --warning: #F59E0B;
+    --warning-light: rgba(245, 158, 11, 0.06);
+    --warning-border: rgba(245, 158, 11, 0.2);
+    
+    --info: #3B82F6;
+    --info-light: rgba(59, 130, 246, 0.06);
+    --info-border: rgba(59, 130, 246, 0.2);
+    
+    /* ===== SPACING SCALE (8px base unit) ===== */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    
+    /* ===== TYPOGRAPHY ===== */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+    
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-base: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 32px;
+    --font-size-4xl: 40px;
+    
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    
+    /* ===== BORDER RADIUS ===== */
+    --radius-sm: 4px;
+    --radius-base: 6px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    
+    /* ===== SHADOWS (Very Subtle - Perplexity Style) ===== */
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* ===== TRANSITIONS ===== */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.2s ease;
+    --transition-slow: 0.3s ease;
+    
+    /* ===== Z-INDEX LAYERS ===== */
+    --z-base: 1;
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    
+    /* ===== LAYOUT DIMENSIONS ===== */
+    --sidebar-width: 260px;
+    --header-height: 60px;
+    --container-max-width: 1280px;
+}
+
+/**
+ * ============================================
+ * DARK MODE - Perplexity-Inspired (Warm Tan Text)
+ * ============================================
+ * Auto-detected by system preference
+ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* PRIMARY - Softer amber for dark mode */
+        --primary: #FBBF24;
+        --primary-hover: #F59E0B;
+        --primary-active: #D97706;
+        --primary-light: rgba(251, 191, 36, 0.1);
+        
+        /* SURFACES - Deep, rich dark */
+        --surface: #0F1419;
+        --surface-secondary: #1A1F2E;
+        --surface-tertiary: #252D3D;
+        --surface-elevated: #1A1F2E;
+        
+        /* TEXT - Warm Tan/Beige (Perplexity Style) */
+        --text-primary: #E8DFD6;      /* Warm tan - main text */
+        --text-secondary: #D4C5B9;    /* Medium tan - secondary */
+        --text-tertiary: #B8A89A;     /* Muted tan - tertiary */
+        --text-inverse: #0F1419;
+        
+        /* BORDERS - Very subtle in dark */
+        --border: #2D3748;
+        --border-subtle: #1A1F2E;
+        --border-hover: #3D4A5C;
+        
+        /* INTERACTIVE - Subtle highlights */
+        --hover-bg: #1A1F2E;
+        --active-bg: #252D3D;
+        --focus-ring: rgba(251, 191, 36, 0.4);
+        
+        /* SEMANTIC - Muted in dark mode */
+        --success: #34D399;
+        --success-light: rgba(52, 211, 153, 0.1);
+        --success-border: rgba(52, 211, 153, 0.25);
+        
+        --danger: #F87171;
+        --danger-light: rgba(248, 113, 113, 0.1);
+        --danger-border: rgba(248, 113, 113, 0.25);
+        
+        --warning: #FBBF24;
+        --warning-light: rgba(251, 191, 36, 0.1);
+        --warning-border: rgba(251, 191, 36, 0.25);
+        
+        --info: #60A5FA;
+        --info-light: rgba(96, 165, 250, 0.1);
+        --info-border: rgba(96, 165, 250, 0.25);
+        
+        /* SHADOWS - Deeper in dark mode */
+        --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+        --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 2px 4px -1px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7), 0 4px 6px -2px rgba(0, 0, 0, 0.6);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 10px 10px -5px rgba(0, 0, 0, 0.7);
+    }
+}
+
+/**
+ * Manual Dark Mode Override
+ * Add class="dark-mode" to <html> or <body>
+ */
+.dark-mode {
+    --primary: #FBBF24;
+    --primary-hover: #F59E0B;
+    --primary-active: #D97706;
+    --primary-light: rgba(251, 191, 36, 0.1);
+    
+    --surface: #0F1419;
+    --surface-secondary: #1A1F2E;
+    --surface-tertiary: #252D3D;
+    --surface-elevated: #1A1F2E;
+    
+    --text-primary: #E8DFD6;
+    --text-secondary: #D4C5B9;
+    --text-tertiary: #B8A89A;
+    --text-inverse: #0F1419;
+    
+    --border: #2D3748;
+    --border-subtle: #1A1F2E;
+    --border-hover: #3D4A5C;
+    
+    --hover-bg: #1A1F2E;
+    --active-bg: #252D3D;
+    --focus-ring: rgba(251, 191, 36, 0.4);
+    
+    --success: #34D399;
+    --danger: #F87171;
+    --warning: #FBBF24;
+    --info: #60A5FA;
+}

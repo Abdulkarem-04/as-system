@@ -1,0 +1,20 @@
+# Secrets and local config
+.env
+.env.*
+config/database.php
+*.key
+*.pem
+auth.json
+
+# Dependencies and agent handoffs
+vendor/
+node_modules/
+.agents/handoffs/
+
+# Logs, uploads, OS junk
+*.log
+uploads/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

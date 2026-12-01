@@ -1,0 +1,652 @@
+/**
+ * ============================================
+ * AS SYSTEM v2.0 - COMPONENTS
+ * ============================================
+ * Buttons, Cards, Badges, Alerts
+ * Perplexity-inspired minimalism - NO GRADIENTS!
+ */
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: var(--radius-base);
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Button Sizes */
+.btn-sm {
+    padding: 6px var(--space-md);
+    font-size: var(--font-size-xs);
+    gap: 6px;
+}
+
+.btn-sm svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-lg {
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-base);
+    gap: var(--space-sm);
+}
+
+.btn-lg svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Primary Button */
+.btn-primary {
+    color: white;
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-primary:active {
+    background-color: var(--primary-active);
+    border-color: var(--primary-active);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    color: var(--text-primary);
+    background-color: var(--surface-tertiary);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--border-hover);
+}
+
+/* Success Button */
+.btn-success {
+    color: white;
+    background-color: var(--success);
+    border-color: var(--success);
+}
+
+.btn-success:hover {
+    background-color: #0d9668;
+}
+
+/* Danger Button */
+.btn-danger {
+    color: white;
+    background-color: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+/* Warning Button */
+.btn-warning {
+    color: var(--text-primary);
+    background-color: var(--warning);
+    border-color: var(--warning);
+}
+
+.btn-warning:hover {
+    background-color: #f59e0b;
+}
+
+/* Info Button */
+.btn-info {
+    color: white;
+    background-color: var(--info);
+    border-color: var(--info);
+}
+
+.btn-info:hover {
+    background-color: #2563eb;
+}
+
+/* Outline Buttons */
+.btn-outline-primary {
+    color: var(--primary);
+    background-color: transparent;
+    border-color: var(--border);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.btn-outline-secondary {
+    color: var(--text-secondary);
+    background-color: transparent;
+    border-color: var(--border);
+}
+
+.btn-outline-secondary:hover {
+    color: var(--text-primary);
+    background-color: var(--hover-bg);
+    border-color: var(--border-hover);
+}
+
+.btn-outline-danger {
+    color: var(--danger);
+    background-color: transparent;
+    border-color: var(--border);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--danger-light);
+    border-color: var(--danger);
+}
+
+/* Ghost Button (minimal) */
+.btn-ghost {
+    color: var(--text-primary);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.btn-ghost:hover {
+    background-color: var(--hover-bg);
+}
+
+/* Link Button */
+.btn-link {
+    color: var(--primary);
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+    height: auto;
+}
+
+.btn-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+    transform: none;
+}
+
+/* Icon Button */
+.btn-icon {
+    padding: var(--space-sm);
+    width: 36px;
+    height: 36px;
+}
+
+.btn-icon.btn-sm {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+}
+
+.btn-icon.btn-lg {
+    width: 44px;
+    height: 44px;
+    padding: var(--space-md);
+}
+
+/* Full Width Button */
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Loading State */
+.btn.is-loading {
+    pointer-events: none;
+    position: relative;
+    color: transparent;
+}
+
+.btn.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: button-spin 0.6s linear infinite;
+}
+
+@keyframes button-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   CARDS - CLEAN & MINIMAL (NO GRADIENTS!)
+   ============================================ */
+
+.card {
+    margin: var(--space-sm);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    transition: all var(--transition-base);
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+}
+
+/* Card Header */
+.card-header {
+    padding: 0 0 var(--space-lg) 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-lg);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.card-header svg {
+    color: var(--primary);
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+/* Card Body (when using card-header) */
+.card-body {
+    padding: 0;
+}
+
+.card-body p:last-child,
+.card-body > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Card Title */
+.card-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-sm) 0;
+}
+
+/* Card Subtitle */
+.card-subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+    margin: 0 0 var(--space-md) 0;
+}
+
+/* Card Text */
+.card-text {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}
+
+/* Card Footer */
+.card-footer {
+    padding: var(--space-lg) 0 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-lg);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* Interactive Card */
+.card-clickable {
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.card-clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-light);
+}
+
+/* Card with Image */
+.card-img-top {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-md);
+}
+
+/* ============================================
+   BADGES - STATUS INDICATORS
+   ============================================ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: 4px var(--space-sm);
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* Badge Variants */
+.badge-primary {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.badge-success {
+    background-color: var(--success-light);
+    color: var(--success);
+}
+
+.badge-danger {
+    background-color: var(--danger-light);
+    color: var(--danger);
+}
+
+.badge-warning {
+    background-color: var(--warning-light);
+    color: #92400e;
+}
+
+.badge-info {
+    background-color: var(--info-light);
+    color: var(--info);
+}
+
+.badge-secondary {
+    background-color: var(--surface-tertiary);
+    color: var(--text-secondary);
+}
+
+/* Badge Sizes */
+.badge-sm {
+    padding: 2px 6px;
+    font-size: 10px;
+}
+
+.badge-lg {
+    padding: 6px var(--space-md);
+    font-size: var(--font-size-xs);
+}
+
+/* ============================================
+   ALERTS - NOTIFICATION BANNERS
+   ============================================ */
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-base);
+    border: 1px solid;
+    margin-bottom: var(--space-lg);
+    position: relative;
+}
+
+.alert svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-title {
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-base);
+}
+
+.alert-message {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+}
+
+.alert-close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-xs);
+    opacity: 0.6;
+    transition: opacity var(--transition-fast);
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+.alert-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Alert Variants */
+.alert-success {
+    background-color: var(--success-light);
+    border-color: var(--success-border);
+    color: var(--success);
+}
+
+.alert-success svg {
+    color: var(--success);
+}
+
+.alert-danger {
+    background-color: var(--danger-light);
+    border-color: var(--danger-border);
+    color: var(--danger);
+}
+
+.alert-danger svg {
+    color: var(--danger);
+}
+
+.alert-warning {
+    background-color: var(--warning-light);
+    border-color: var(--warning-border);
+    color: #92400e;
+}
+
+.alert-warning svg {
+    color: #f59e0b;
+}
+
+.alert-info {
+    background-color: var(--info-light);
+    border-color: var(--info-border);
+    color: var(--info);
+}
+
+.alert-info svg {
+    color: var(--info);
+}
+
+.alert-secondary {
+    background-color: var(--surface-tertiary);
+    border-color: var(--border);
+    color: var(--text-secondary);
+}
+
+.alert-secondary svg {
+    color: var(--text-tertiary);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-xl);
+}
+
+.empty-state svg {
+    width: 64px;
+    height: 64px;
+    color: var(--text-tertiary);
+    opacity: 0.3;
+    margin: 0 auto var(--space-lg);
+}
+
+.empty-state-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-sm) 0;
+}
+
+.empty-state-text {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-lg) 0;
+}
+
+/* ============================================
+   AVATAR
+   ============================================ */
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary-light);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-base);
+    flex-shrink: 0;
+}
+
+.avatar-sm {
+    width: 28px;
+    height: 28px;
+    font-size: var(--font-size-sm);
+}
+
+.avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: var(--font-size-xl);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-full);
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+
+.divider {
+    height: 1px;
+    background-color: var(--border);
+    margin: var(--space-lg) 0;
+}
+
+.divider-vertical {
+    width: 1px;
+    height: auto;
+    background-color: var(--border);
+    margin: 0 var(--space-lg);
+}
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spinner-spin 0.6s linear infinite;
+}
+
+.spinner-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.spinner-lg {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+}
+
+@keyframes spinner-spin {
+    to { transform: rotate(360deg); }
+}

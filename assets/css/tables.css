@@ -1,0 +1,305 @@
+/**
+ * ============================================
+ * AS SYSTEM v2.0 - TABLES
+ * ============================================
+ * Professional data tables with sorting, filtering
+ * Responsive and accessible
+ */
+
+/* ===== TABLE CONTAINER ===== */
+.table-container {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table-header {
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.table-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* ===== TABLE ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-base);
+}
+
+.table thead {
+    background-color: var(--surface-secondary);
+    border-bottom: 2px solid var(--border);
+}
+
+.table th {
+    padding: var(--space-md) var(--space-lg);
+    text-align: left;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.table th.sortable {
+    cursor: pointer;
+    transition: color var(--transition-fast);
+    position: relative;
+    padding-right: var(--space-xl);
+}
+
+.table th.sortable:hover {
+    color: var(--text-primary);
+}
+
+.table th.sortable::after {
+    content: '⇅';
+    position: absolute;
+    right: var(--space-md);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.3;
+    font-size: var(--font-size-sm);
+}
+
+.table th.sortable.asc::after {
+    content: '↑';
+    opacity: 1;
+    color: var(--primary);
+}
+
+.table th.sortable.desc::after {
+    content: '↓';
+    opacity: 1;
+    color: var(--primary);
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color var(--transition-fast);
+}
+
+.table tbody tr:hover {
+    background-color: var(--hover-bg);
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table td {
+    padding: var(--space-md) var(--space-lg);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+/* Striped Table */
+.table-striped tbody tr:nth-child(even) {
+    background-color: var(--surface-secondary);
+}
+
+.table-striped tbody tr:nth-child(even):hover {
+    background-color: var(--hover-bg);
+}
+
+/* Compact Table */
+.table-sm th,
+.table-sm td {
+    padding: var(--space-sm) var(--space-md);
+}
+
+/* ===== TABLE CELL TYPES ===== */
+
+/* Numeric Cells */
+.table td.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-medium);
+}
+
+/* Status Cells */
+.table td.status {
+    font-weight: var(--font-weight-medium);
+}
+
+/* Actions Cells */
+.table td.actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.table td.actions .btn-group {
+    justify-content: flex-end;
+}
+
+/* Avatar Cells */
+.table-avatar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.table-avatar-img {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    flex-shrink: 0;
+}
+
+.table-avatar-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.table-avatar-name {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.table-avatar-meta {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+    line-height: 1;
+}
+
+/* ===== TABLE FOOTER ===== */
+.table-footer {
+    padding: var(--space-lg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.table-info {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* ===== PAGINATION ===== */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pagination-item {
+    display: inline-flex;
+}
+
+.pagination-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-base);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.pagination-link:hover:not(.disabled):not(.active) {
+    background-color: var(--hover-bg);
+    border-color: var(--border-hover);
+}
+
+.pagination-link.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    cursor: default;
+}
+
+.pagination-link.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== RESPONSIVE TABLE ===== */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ===== EMPTY STATE ===== */
+.table-empty {
+    padding: var(--space-3xl) var(--space-lg);
+    text-align: center;
+}
+
+.table-empty-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-lg);
+    color: var(--text-tertiary);
+}
+
+.table-empty-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-sm) 0;
+}
+
+.table-empty-text {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-lg) 0;
+}
+
+/* ===== SEARCH/FILTER BAR ===== */
+.table-filters {
+    padding: var(--space-lg);
+    background-color: var(--surface-secondary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.table-search {
+    flex: 1;
+    min-width: 200px;
+}
